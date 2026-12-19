@@ -1,0 +1,48 @@
+# TBS Mambo EdgeTX port: tools, tests and notes.
+#
+# Only the files listed below are tracked; everything else in this folder is
+# ignored. That keeps closed TBS firmware, decompiled TBS code, personal SD
+# card data and large toolchains out of the repository by default.
+#
+# The EdgeTX changes themselves live in edgetx/, which is its own clone of
+# https://github.com/EdgeTX/edgetx and is published from there.
+
+# 1. ignore everything at the top level
+/*
+
+# 2. tracked files and folders
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/LICENSE
+!/NOTICE.md
+!/MAMBO_EDGETX_PORT.md
+!/docs/
+!/tests/
+!/tools/
+
+# 3. tools/: only our own scripts and the SD card files we ship
+/tools/*
+!/tools/build.ps1
+!/tools/test.ps1
+!/tools/test-web.ps1
+!/tools/mambo_fw.py
+!/tools/crsf_sniff.py
+!/tools/sd/
+
+# 4. never tracked, wherever they turn up
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Closed TBS firmware and anything made from it. Listed by name as a second
+# guard, in case a rule above is ever loosened.
+FIRMWARE.BIN
+FIRMWARE.TXT
+*_restore.bin
+/re/
+/sdcardBK/
+/build/
+/freedomtx/
+/edgetx/
+/ghidra_*/

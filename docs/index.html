@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EdgeTX for the TBS Mambo (unofficial) – install guide</title>
+<meta name="description" content="Unofficial custom branch of EdgeTX for the TBS Mambo radio: install guide and in-browser flasher.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site">
+  <div class="inner">
+    <a class="name" href="index.html">edgetx-mambo</a>
+    <nav aria-label="Site">
+      <a href="index.html" aria-current="page">Guide</a>
+      <a href="flash.html">Flash EdgeTX</a>
+      <a href="ota.html">SD card receiver file</a>
+      <a href="https://github.com/LeoH2K/edgetx-mambo">Source</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<h1>EdgeTX for the TBS Mambo</h1>
+<p class="lead">An unofficial custom branch of EdgeTX 2.12 for the TBS Mambo radio, with the
+built-in TBS Tracer transmitter working as before. Install it from your browser in a few minutes.</p>
+
+<div class="warn">
+  <p><strong>Unofficial and without warranty.</strong> This is a community project. It is not made,
+  endorsed or supported by the EdgeTX project or by Team BlackSheep (TBS). Installing it replaces the
+  radio firmware TBS shipped (FreedomTX). Read the whole guide first, test every model with propellers
+  removed, and don't contact TBS or EdgeTX support about it: open an issue
+  <a href="https://github.com/LeoH2K/edgetx-mambo/issues">here</a> instead.</p>
+</div>
+
+<h2 id="what">What you get</h2>
+<ul>
+  <li>EdgeTX 2.12: models, mixer, logical switches, Lua scripts, telemetry, the EdgeTX menus you may know from other radios.</li>
+  <li>The Mambo's built-in Tracer keeps working with TBS's own transmitter firmware. Binding, the Tracer settings menu and the over-the-air receiver update all work.</li>
+  <li>Mixer at 500 Hz for the internal Tracer. New models start with 12 channels: the 4 sticks, switches SA–SF on CH5–CH10 and the two pots on CH11–CH12.</li>
+</ul>
+<p>Tested with Tracer transmitter firmware 6.17 and 6.48 on a TBS Mambo and a Tracer Nano receiver:
+16-channel receiver output at 250 Hz, 100 % link quality, all 12 channels at full range.</p>
+
+<h2 id="before">Before you start</h2>
+<h3>You need</h3>
+<ul>
+  <li>A <strong>TBS Mambo</strong> with its built-in Tracer. Nothing else is supported.</li>
+  <li>The Tracer transmitter firmware installed by <strong>TBS Agent</strong>, version 6.17 or later (6.48 is what we tested last). Update it with TBS Agent <em>before</em> installing EdgeTX if you can.</li>
+  <li>A computer with <strong>Chrome or Edge</strong> (Windows, macOS or Linux). The flasher uses WebHID, which Firefox and Safari don't have, and which doesn't work on phones.</li>
+  <li>A USB data cable and a <strong>charged radio battery</strong>. Power the radio from its battery while flashing.</li>
+  <li>The radio's microSD card.</li>
+</ul>
+
+<h3>Back up</h3>
+<ul>
+  <li>Copy the <strong>whole SD card</strong> to your computer. Keep the <code>CROSSFIRE</code> folder on the card: it holds the Tracer's settings (<code>EEPROM.bin</code>) and its receiver update files.</li>
+  <li>Write down your FreedomTX model settings. EdgeTX can't read FreedomTX models; you will set them up again.</li>
+</ul>
+
+<h3>What the flasher will and won't touch</h3>
+<table>
+  <thead><tr><th>Part of the radio</th><th>What happens</th></tr></thead>
+  <tbody>
+    <tr><td>TBS bootloader</td><td>Never written. It does the update itself and checks the file before it accepts it.</td></tr>
+    <tr><td>Radio firmware (FreedomTX)</td><td>Erased and replaced with EdgeTX.</td></tr>
+    <tr><td>Tracer transmitter firmware</td><td>Never touched. Only TBS Agent updates it.</td></tr>
+    <tr><td>SD card</td><td>Not touched by the flasher.</td></tr>
+  </tbody>
+</table>
+
+<div class="danger">
+  <p><strong>Only ever use PAGE mode for EdgeTX.</strong> The radio has two update modes. PAGE mode updates
+  the radio firmware. MENU mode updates the Tracer transmitter firmware: that's TBS Agent's job, and
+  writing anything else there would leave you without a working transmitter. The flasher refuses to
+  write in MENU mode.</p>
+</div>
+
+<h2 id="sd">Step 1: Prepare the SD card</h2>
+<ol>
+  <li>Download the EdgeTX SD card contents for version 2.12, black-and-white 128×64 screens
+      (<code>bw128x64</code>), from <a href="https://github.com/EdgeTX/edgetx-sdcard/releases">EdgeTX's SD card releases</a>.</li>
+  <li>Copy them to the card. Keep your <code>CROSSFIRE</code> folder as it is.</li>
+  <li>If you use the Tracer's Lua menus, keep the TBS Lua tool you already use in <code>SCRIPTS/TOOLS</code>.</li>
+</ol>
+
+<h2 id="flash">Step 2: Flash EdgeTX</h2>
+<ol>
+  <li>Open the <a href="flash.html">flasher</a> in Chrome or Edge.</li>
+  <li>Put the radio in <strong>PAGE mode</strong>: switch it off, hold <kbd>PAGE</kbd>, switch it on, then
+      connect the USB cable. The radio shows its bootloader screen.</li>
+  <li>Follow the page: connect, check that it says PAGE mode, tick the confirmation and flash. It takes
+      about a minute. Don't unplug the cable while it runs.</li>
+  <li>The radio restarts into EdgeTX by itself when the bootloader has checked the new firmware.</li>
+</ol>
+<p>If a flash is interrupted, nothing is lost for good: the bootloader is still there. Start again from
+PAGE mode.</p>
+
+<h2 id="first">Step 3: First start</h2>
+<ol>
+  <li>EdgeTX starts. If it asks, calibrate the sticks and pots (<em>Radio setup → Hardware → Calibration</em>).</li>
+  <li>Create a model. Its internal RF module is the Tracer (CRSF) by default, and the 12 channels are already mixed.</li>
+  <li>Check every stick, switch and pot on the <em>Channel monitor</em> page.</li>
+  <li>Power your receiver. A receiver that was bound before should link straight away. To bind a new one,
+      use the Tracer menu (<em>Tools</em> → your TBS Lua tool → <em>Mambo Tracer</em> → <em>Bind</em>).</li>
+  <li>With propellers off, check every channel moves the way you expect on the aircraft.</li>
+</ol>
+
+<h2 id="rx">Step 4: Receiver update (Tracer 6.48 and later)</h2>
+<p>When the Tracer transmitter firmware is newer than your receiver's, it offers to update the receiver
+over the air while binding. It needs the receiver firmware file on the SD card in a specific format.
+TBS Agent normally puts it there; with EdgeTX you make it yourself:</p>
+<ol>
+  <li>Get the receiver firmware file from TBS (TBS Agent, or the <a href="https://www.team-blacksheep.com/download">TBS download page</a>).
+      We don't host or link TBS's firmware files.</li>
+  <li>Turn it into the SD card file with the <a href="ota.html">receiver file page</a>. It runs in your browser and uploads nothing.</li>
+  <li>Copy it to <code>CROSSFIRE/OTA/</code> on the card.</li>
+  <li>Put the receiver in bind mode and start <em>Bind</em> on the radio. Wait: the Tracer reads the file for about
+      30 seconds while the menu says <em>Bind – Running</em>.</li>
+  <li>When it asks <em>Update RX … ?</em>, confirm within 20 seconds. Keep the radio and the receiver powered until it's done.</li>
+</ol>
+
+<h2 id="back">Going back to FreedomTX</h2>
+<p>TBS Agent can install TBS's FreedomTX radio firmware again through the same bootloader (PAGE mode). Your
+SD card backup has your old files.</p>
+
+<h2 id="agent">TBS Agent and EdgeTX</h2>
+<ul>
+  <li>Updating the <strong>Tracer transmitter</strong> with TBS Agent is fine.</li>
+  <li>Updating the <strong>radio firmware</strong> with TBS Agent replaces EdgeTX with FreedomTX.</li>
+</ul>
+
+<h2 id="problems">Problems</h2>
+<ul>
+  <li><strong>The flasher doesn't find the radio:</strong> make sure the radio shows its bootloader screen (PAGE mode), try another cable or USB port. On Linux, your user needs access to the device (a udev rule for USB vendor 04D8, product F94C).</li>
+  <li><strong>"Missing file. Reload TX FW" while binding:</strong> the receiver update file isn't on the card. See <a href="#rx">step 4</a>.</li>
+  <li><strong>Something else:</strong> open an <a href="https://github.com/LeoH2K/edgetx-mambo/issues">issue</a> with your Tracer firmware version, your receiver, and what you did.</li>
+</ul>
+
+<h2 id="download">Download and source</h2>
+<table>
+  <tbody>
+    <tr><th scope="row">Firmware</th><td><a href="firmware/edgetx_mambo.bin">edgetx_mambo.bin</a> (TBS firmware file format, for the bootloader in PAGE mode)</td></tr>
+    <tr><th scope="row">Version</th><td>Custom branch of EdgeTX v2.12.6, mambo release 1</td></tr>
+    <tr><th scope="row">SHA-256</th><td><code>000198137218a4fb479864ba13fdcd5509a34afc6dd11caa649252faeaf77568</code></td></tr>
+    <tr><th scope="row">Source</th><td><a href="https://github.com/LeoH2K/edgetx/tree/mambo-r1">github.com/LeoH2K/edgetx, tag mambo-r1</a> (GNU GPL v2)</td></tr>
+  </tbody>
+</table>
+</main>
+
+<footer class="site">
+  <div class="inner">
+    <p>Unofficial custom branch of EdgeTX for the TBS Mambo. Not affiliated with or endorsed by the EdgeTX project or
+    Team BlackSheep (TBS). TBS, Team BlackSheep, Mambo, Tracer and Crossfire are trademarks of their owners.
+    EdgeTX is free software under the GNU GPL v2; this site and its tools come with no warranty.
+    <a href="https://github.com/LeoH2K/edgetx-mambo">Source and notices</a>.</p>
+  </div>
+</footer>
+</body>
+</html>

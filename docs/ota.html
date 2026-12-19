@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SD card receiver file - edgetx-mambo</title>
+<meta name="description" content="Make the SD card file the TBS Mambo's Tracer module needs to update a receiver over the air, from the receiver firmware you downloaded from TBS.">
+<link rel="stylesheet" href="style.css">
+<style>
+  .file-desc { font-family: var(--mono); font-size: 0.85rem; overflow-wrap: anywhere; }
+  input[type="file"]:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="inner">
+    <a class="name" href="index.html">edgetx-mambo</a>
+    <nav aria-label="Site">
+      <a href="index.html">Guide</a>
+      <a href="flash.html">Flash EdgeTX</a>
+      <a href="ota.html" aria-current="page">SD card receiver file</a>
+      <a href="https://github.com/LeoH2K/edgetx-mambo">Source</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <h1>Receiver update file for the SD card</h1>
+  <p class="lead">The Mambo's built-in Tracer module updates a bound receiver over the air from a file on the radio's SD card. The stock firmware put that file there for you; with EdgeTX you make it here, from the receiver firmware you downloaded from TBS.</p>
+
+  <div class="note">
+    <p><strong>Everything happens in your browser.</strong> The file you pick is not uploaded anywhere; this page only reads it and builds the SD card copy on your computer.</p>
+  </div>
+
+  <section class="panel" aria-labelledby="get">
+    <h2 id="get">1. Get the receiver firmware from TBS</h2>
+    <p>Download the firmware for your receiver from Team BlackSheep's official channels, for example TBS Agent or the <a href="https://www.team-blacksheep.com/download">TBS download page</a>. This site does not host or link TBS firmware files.</p>
+    <p>The file you need is the receiver's firmware file (Tracer receivers have hardware IDs <code>0x000B60xx</code>, Crossfire receivers <code>0x000110xx</code>). The Tracer TX firmware of the radio itself is not what you want here.</p>
+  </section>
+
+  <section class="panel" aria-labelledby="pick">
+    <h2 id="pick">2. Choose the file</h2>
+    <label for="rx-file">TBS receiver firmware file (<code>.bin</code>)</label><br>
+    <input type="file" id="rx-file" accept=".bin,application/octet-stream">
+    <div id="rx-status" role="status" aria-live="polite"></div>
+    <p id="download-wrap" hidden><a id="download" class="button" href="#">Download</a></p>
+  </section>
+
+  <section class="panel" aria-labelledby="use">
+    <h2 id="use">3. Put it on the SD card and update the receiver</h2>
+    <ol>
+      <li>Copy the downloaded file into the folder <code>/CROSSFIRE/OTA/</code> on the radio's SD card (create the <code>OTA</code> folder if it is missing). Keep the file name exactly as given above: the radio looks for that name.</li>
+      <li>Put the SD card back and switch the radio on.</li>
+      <li>Power the receiver and start <strong>Bind</strong> for the Tracer/Crossfire module.</li>
+      <li>After about 30 seconds of <em>Bind - Running</em> the radio asks <em>Update RX ...?</em>. Confirm it within 20 seconds.</li>
+      <li>Leave the receiver powered until the update is finished.</li>
+    </ol>
+    <p class="note">If the radio says <em>Missing file. Reload TX FW</em>, the file is not in <code>/CROSSFIRE/OTA/</code> or does not have the right name for the version the radio wants.</p>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="inner">
+    <p>Unofficial custom branch of EdgeTX for the TBS Mambo. Not affiliated with or endorsed by the EdgeTX project or Team BlackSheep (TBS). TBS, Team BlackSheep, Mambo, Tracer and Crossfire are trademarks of their owners. EdgeTX is free software under the GNU GPL v2; this site and its tools come with no warranty.</p>
+    <p><a href="https://github.com/LeoH2K/edgetx-mambo">Source code</a></p>
+  </div>
+</footer>
+
+<script type="module" src="js/ota-page.js"></script>
+</body>
+</html>
